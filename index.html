@@ -1,0 +1,210 @@
+<!doctype html><html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sport_Tracker V2.1</title><style>
+:root{font-family:system-ui,Arial;color-scheme:dark;background:#0b1220;color:#edf5ff}*{box-sizing:border-box}body{margin:0}header{background:#142238;padding:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}header b{font-size:23px}header b span{color:#46e6c1}nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#101c2d}button,input,select{font:inherit}button{border:1px solid #476078;background:#20364e;color:#edf5ff;border-radius:9px;padding:9px 12px;cursor:pointer}button.active{background:#24594e;border-color:#46e6c1}.primary{background:#43dfb8;color:#09261e;font-weight:750}input,select{background:#21374f;color:#f2f8ff;border:1px solid #526980;border-radius:8px;padding:9px;max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #57eac6;outline-offset:2px}main{max-width:1100px;margin:auto;padding:16px}section[hidden],div[hidden]{display:none!important}.card{background:#142339;border:1px solid #2d435d;border-radius:13px;padding:16px;margin:14px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:#1d324b;border-radius:10px;padding:14px}.stat strong{display:block;font-size:23px;color:#62ebc8}.muted{color:#b6c9da;font-size:13px}.notice{background:#1b3b39;color:#a7f4dd;border-radius:9px;padding:11px;margin:12px 0}.warn{background:#503627;color:#ffe3b5}.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{background:#1b3048;border:1px solid #38516b;border-radius:10px;padding:9px;min-width:0}.entry{background:#283f58;border-left:3px solid #50e2bc;border-radius:6px;padding:7px;margin:7px 0;font-size:12px;overflow-wrap:anywhere}.entry small{display:block;color:#c4d3e3}.entry button{font-size:11px;padding:3px 6px;margin:4px 4px 0 0}.day button.add{width:100%;font-size:12px;margin-top:8px}.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.monthgrid button{min-height:65px;text-align:left}.monthgrid small{display:block;color:#70e9c9}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;color:#c7d7e7;font-size:13px;margin:6px 0}.form input,.form select{width:100%}.bar{height:9px;background:#34475f;border-radius:9px;overflow:hidden;margin:6px 0}.fill{height:100%;border-radius:9px}.goal{margin:13px 0}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;color:#edf5ff}td,th{padding:11px 8px;text-align:left;border-bottom:1px solid #354961;color:#edf5ff}th{color:#b6c9da}.highlight{background:#1e3c46}h2{margin:8px 0}h3{margin:5px 0 12px}@media(max-width:850px){.grid{grid-template-columns:1fr}.weekgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.weekgrid,.form{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:17px}.monthgrid button{min-height:48px;padding:4px;font-size:11px}}
+</style></head><body><header><div><b>⚡ Sport<span>_Tracker</span></b><div class="muted">V2.1 · Supabase-Testversion</div></div><div class="row"><label id="playerLabel">Spieler <select id="player"></select></label><div class="row"><label for="langSwitch" id="langLabel">🌐 Sprache</label><select id="langSwitch" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div><span id="loginStatus" class="muted">Nicht angemeldet</span><button id="loginOpen">🔐 Anmelden</button><button id="logout" hidden>Abmelden</button></div></header><nav id="nav"><button data-page="dashboard" class="active">⌂ Dashboard</button><button data-page="calendar">▦ Kalender</button><button data-page="ranking">🏆 Ranglisten</button><button data-page="history">📊 Punktehistorie</button><button data-page="admin" id="adminNav" hidden>🛠 Administration</button></nav><main><div id="message" class="notice" role="status">Verbinde mit Supabase …</div><section id="dashboard"><h2 id="welcome">Sport_Tracker</h2><div class="stats"><div class="stat">🏆 Platz<strong id="place">–</strong></div><div class="stat">⭐ Punkte<strong id="points">–</strong></div><div class="stat">🔥 Streak<strong id="streak">–</strong></div></div><div class="grid"><div class="card"><h3>🎯 Wochenziele</h3><div id="dashGoals"></div></div><div class="card"><h3>🏆 Gesamtwertung</h3><div id="miniRank"></div></div></div><button class="primary" id="quick">＋ Training eintragen</button></section><section id="calendar" hidden><div class="row"><h2>📅 Trainingskalender</h2><button class="primary" id="add">＋ Training eintragen</button></div><div class="card"><div class="row"><div><h3 id="calTitle"></h3><span id="calRange" class="muted"></span></div><div class="tabs"><button id="week" class="active">Woche</button><button id="month">Monat</button></div></div><div class="row"><button id="prev">← Vorherige</button><button id="today">Heute</button><button id="next">Nächste →</button></div><div id="days" class="weekgrid" style="margin-top:14px"></div></div><div class="card" id="editor" hidden><h3 id="editorTitle">Training erfassen</h3><div class="form"><div><label for="date">Datum</label><input type="date" id="date" lang="de-DE"></div><div><label for="sport">Sportart</label><select id="sport"><option value="Schwimmen">Schwimmen</option><option value="Fahrrad">Fahrrad</option><option value="Laufen">Laufen</option><option value="Gym">Gym</option><option value="Anderer Sport">Anderer Sport</option></select></div><div id="subBox"><label for="sub">Unterkategorie</label><select id="sub"></select></div><div id="minBox"><label for="minutes">Ganze Minuten</label><input id="minutes" type="number" min="1" max="1440" step="1" value="30"></div><div id="textBox" hidden><label for="description">Training / Sportart</label><input id="description" maxlength="120"></div></div><p class="muted" id="formError"></p><button class="primary" id="save">Speichern</button> <button id="cancel">Abbrechen</button></div><div class="card"><h3 id="calSummaryTitle">🎯 Wochenzusammenfassung</h3><div id="calGoals"></div></div></section><section id="ranking" hidden><h2>🏆 Ranglisten</h2><div class="card"><div class="tabs" id="rankModes"><button data-mode="total" class="active">Gesamt</button><button data-mode="average">Ø pro Woche</button></div><div class="tabs" id="rankSports"><button data-sport="Gesamt" class="active">Gesamt</button><button data-sport="Schwimmen">🏊 Schwimmen</button><button data-sport="Fahrrad">🚴 Fahrrad</button><button data-sport="Laufen">🏃 Laufen</button><button data-sport="Gym">💪 Gym</button><button data-sport="Anderer Sport">🎾 Andere</button></div><div class="tablewrap" id="rankTable"></div></div></section><section id="history" hidden><h2>📊 Punktehistorie</h2><div class="card tablewrap" id="historyRows"></div></section><section id="admin" hidden><h2>🛠 Spielerverwaltung</h2><div class="card"><div class="row"><h3>Spielerübersicht</h3><button id="adminRefresh">Aktualisieren</button></div><div class="tablewrap" id="adminPlayers"></div></div>
+<div class="card"><h3>Spieler hinzufügen</h3><div class="form"><div><label for="adminName">Name</label><input id="adminName" maxlength="40" placeholder="Name"></div><div><label for="adminJoin">Eintrittsdatum</label><input id="adminJoin" type="date" lang="de-DE"></div><div><label for="adminPin">Vierstellige PIN</label><input id="adminPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div></div><p><button class="primary" id="adminCreate">Spieler hinzufügen</button></p></div>
+<div class="card"><h3>Bestehenden Spieler verwalten</h3><div class="form"><div><label for="adminTarget">Spieler</label><select id="adminTarget"></select></div><div><label for="adminAction">Aktion</label><select id="adminAction"><option value="rename">Namen ändern</option><option value="set_pin">PIN zurücksetzen</option><option value="deactivate">Deaktivieren</option><option value="reactivate">Reaktivieren</option></select></div><div id="adminRenameBox"><label for="adminNewName">Neuer Name</label><input id="adminNewName" maxlength="40"></div><div id="adminPinBox" hidden><label for="adminNewPin">Neue vierstellige PIN</label><input id="adminNewPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div></div><p><button class="primary" id="adminApply">Änderung durchführen</button></p><p class="muted">Deaktivieren löscht keine Trainingsdaten. Die Änderung von PINs beendet bestehende Sitzungen noch nicht automatisch.</p></div><div id="adminFeedback" class="notice" role="status" hidden></div></section><div id="loginPanel" class="card" hidden><h3>🔐 Spieleranmeldung</h3><p class="muted">PIN für den oben ausgewählten Spieler eingeben.</p><label for="pin">Vierstellige PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="primary" id="login">Anmelden</button><button id="loginCancel">Abbrechen</button><p class="muted" id="loginError"></p></div></main><script>(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const specs=[['Schwimmen',45,'🏊','#50a9ff'],['Fahrrad',45,'🚴','#49d5a4'],['Laufen',60,'🏃','#ffb16c'],['Gym',2,'💪','#c2a0ff'],['Anderer Sport',1,'🎾','#52dedb']];
+const options={Schwimmen:['Brust','Kraul'],Fahrrad:['Indoor','Outdoor'],Laufen:['Laufen','Ellipsentrainer']};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,parse=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),plus=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x},weekStart=d=>plus(d,-(d.getDay()+6)%7),fmt=d=>d.toLocaleDateString(window.sportLocale||'de-DE'),num=n=>n.toLocaleString(window.sportLocale||'de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let adminVerified=false,adminPlayers=[];let players=[],entries=[],pid=null,session=null,page='dashboard',anchor=new Date(),calMode='week',rankMode='total',rankSport='Gesamt',editId=null;
+const base='https://owfpiplonxgcxrbupikt.supabase.co';
+function status(msg,warning=false){$('#message').textContent=msg;$('#message').classList.toggle('warn',warning)}
+async function api(name,payload){
+    const headers={'Content-Type':'application/json'};
+    let response;
+    try{response=await fetch(`${base}/functions/v1/${name}`,{method:'POST',headers,body:JSON.stringify(payload)})}
+    catch{throw Error('Netzwerkfehler. Prüfe Internet und Browserzugriff.')}
+    let result;
+    try{result=await response.json()}catch{throw Error('Ungültige Antwort vom Server')}
+    if(!response.ok)throw Error(result.error||`HTTP ${response.status}`);
+    return result;
+  }
+  const current=()=>players.find(p=>p.id===pid),currentEntries=()=>entries.filter(e=>e.player_id===pid),weekKey=d=>iso(weekStart(d)),today=()=>iso(new Date());
+function weekEntries(p,w){return entries.filter(e=>e.player_id===p.id&&e.activity_date>=p.join_date&&e.activity_date<=today()&&weekKey(parse(e.activity_date))===w)}
+function count(p,w,s){const list=weekEntries(p,w).filter(e=>e.sport===s);return ['Gym','Anderer Sport'].includes(s)?new Set(list.map(e=>e.activity_date)).size:list.reduce((a,e)=>a+e.minutes,0)}
+function results(p){let streak=0,points=0,history=[],totals=Object.fromEntries(specs.map(x=>[x[0],0]));if(!p)return {points,streak,history,totals,weeks:0};let start=weekStart(parse(p.join_date)),end=weekStart(new Date());for(let d=start;d<=end;d=plus(d,7)){let w=iso(d),base=0,complete=true,breakdown={};for(let [s,t] of specs){let value=count(p,w,s),earned=value?Math.pow(value/t,Math.log(1.6)/Math.log(2)):0;breakdown[s]=earned;base+=earned;totals[s]+=value;if(value<t)complete=false}let closed=plus(d,6)<new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());let nextStreak=complete?streak+1:0;let bonus=complete?(nextStreak>=8?.15:nextStreak>=4?.10:nextStreak>=2?.05:0):0;let score=base*(1+bonus);points+=score;history.push({week:w,base,bonus,score,breakdown,complete:closed?complete:null,streakBefore:streak});if(closed)streak=p.join_date<=w&&complete?nextStreak:0}return {points,streak,history,totals,weeks:history.length}}
+function goals(p,w){if(!p)return '<p class="muted">Noch keine Spieler geladen.</p>';return specs.map(([s,target,icon,color])=>{let value=count(p,w,s),earned=value?Math.pow(value/target,Math.log(1.6)/Math.log(2)):0;return `<div class="goal"><div class="row"><strong>${icon} ${s}</strong><span>${value} / ${target} ${target<=2?'Tage':'Min.'} · ${Math.round(value/target*100)} % · ${num(earned)} P.</span></div><div class="bar"><div class="fill" style="width:${Math.min(100,value/target*100)}%;background:${color}"></div></div></div>`}).join('')}
+  // Monatsstatistik ist eine reine Fortschrittsanzeige, ohne Einfluss auf Wochenpunkte/Streaks.
+  function monthlyGoals(p, date){
+    if(!p)return '<p class="muted">Noch keine Spieler geladen.</p>';
+    const first=new Date(date.getFullYear(),date.getMonth(),1);
+    const last=new Date(date.getFullYear(),date.getMonth()+1,0);
+    const monthStart=iso(first),monthEnd=iso(last);
+    const participationStart=p.join_date>monthStart?p.join_date:monthStart;
+    const days=Math.max(0,Math.round((Date.UTC(last.getFullYear(),last.getMonth(),last.getDate())-
+      Date.UTC(+participationStart.slice(0,4),+participationStart.slice(5,7)-1,+participationStart.slice(8,10)))/86400000)+1);
+    if(days===0)return '<p class="muted">Der Spieler war in diesem Monat noch nicht dabei.</p>';
+    const eligible=entries.filter(e=>e.player_id===p.id&&e.activity_date>=participationStart&&
+      e.activity_date<=monthEnd&&e.activity_date<=today());
+    const fmtTarget=n=>n.toLocaleString(window.sportLocale||'de-DE',{maximumFractionDigits:1});
+    return '<p class="muted">Monatsziele anteilig für '+days+' Teilnahmetage (Wochenziel × Tage ÷ 7). Nur Statistik, keine zusätzlichen Punkte.</p>'+
+      specs.map(([sport,weekly,icon,color])=>{
+        const list=eligible.filter(e=>e.sport===sport);
+        const isDays=sport==='Gym'||sport==='Anderer Sport';
+        const achieved=isDays?new Set(list.map(e=>e.activity_date)).size:list.reduce((sum,e)=>sum+(Number(e.minutes)||0),0);
+        const target=weekly*days/7;
+        const percentage=target?achieved/target*100:0;
+        return `<div class="goal"><div class="row"><strong>${icon} ${sport}</strong><span>${achieved} / ${fmtTarget(target)} ${isDays?'Tage':'Min.'} · ${Math.round(percentage)} %</span></div><div class="bar"><div class="fill" style="width:${Math.min(100,percentage)}%;background:${color}"></div></div></div>`;
+      }).join('');
+  }
+function updateSession(){let active=session&&session.pid===pid&&session.exp>Date.now()&&current()?.active;$('#loginStatus').textContent=active?'Angemeldet':'Nicht angemeldet';$('#logout').hidden=!active;$('#loginOpen').hidden=!!active;$('#adminNav').hidden=!(active&&adminVerified);return !!active}
+function refreshPlayers(){let old=pid;$('#player').innerHTML=players.map(p=>`<option value="${p.id}">${safe(p.display_name)}${p.active?'':' (inaktiv)'}</option>`).join('');pid=players.some(p=>p.id===old)?old:players[0]?.id??null;$('#player').value=pid??'';updateSession()}
+async function load(){status('Lade aktuelle Daten aus Supabase …');try{let result=await api('sport-training',{action:'list'});if(!Array.isArray(result.players)||!Array.isArray(result.entries))throw Error('Unerwartetes Datenformat');players=result.players;entries=result.entries;refreshPlayers();render();status(`${players.length} Spieler und ${entries.length} Trainings geladen. Daten werden direkt aus Supabase abgerufen.`)}catch(e){status(`Verbindung fehlgeschlagen: ${e.message}. Bitte Internetverbindung prüfen.`,true)}}
+function show(p){if(p==='admin'&&(!updateSession()||!adminVerified)){status('Administration nur für angemeldete Administratoren.',true);return;}page=p;$$('main section').forEach(x=>x.hidden=x.id!==p);$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#editor').hidden=true;$('#loginPanel').hidden=true;render()}
+function render(){if(page==='dashboard')dash();if(page==='calendar')calendar();if(page==='ranking')ranking();if(page==='history')history();if(page==='admin')renderAdmin();updateSession()}
+function dash(){let p=current(),r=results(p),rank=players.map(x=>({p:x,r:results(x)})).sort((a,b)=>b.r.points-a.r.points);$('#welcome').textContent=p?`Willkommen, ${p.display_name}!`:'Willkommen beim Sport_Tracker';$('#place').textContent=p?rank.findIndex(x=>x.p.id===p.id)+1:'–';$('#points').textContent=p?num(r.points):'–';$('#streak').textContent=p?r.streak+' Wochen':'–';$('#dashGoals').innerHTML=goals(p,weekKey(new Date()));$('#miniRank').innerHTML=rank.map((x,i)=>`<p>${i+1}. ${safe(x.p.display_name)}${x.p.active?'':' (inaktiv)'} · <strong>${num(x.r.points)} P.</strong></p>`).join('')||'<p>Noch keine Daten.</p>'}
+function calendar(){const box=$('#days');box.innerHTML='';$('#week').classList.toggle('active',calMode==='week');$('#month').classList.toggle('active',calMode==='month');if(calMode==='week'){let start=weekStart(anchor);$('#calTitle').textContent='Trainingswoche';$('#calRange').textContent=fmt(start)+' bis '+fmt(plus(start,6));box.className='weekgrid';for(let i=0;i<7;i++){let d=plus(start,i),date=iso(d),items=currentEntries().filter(e=>e.activity_date===date),day=document.createElement('div');day.className='day';let head=document.createElement('strong');head.textContent=d.toLocaleDateString(window.sportLocale||'de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});day.append(head);if(!items.length){let e=document.createElement('p');e.className='muted';e.textContent='Ruhetag';day.append(e)}for(let e of items){let item=document.createElement('div');item.className='entry';item.style.borderLeftColor=specs.find(x=>x[0]===e.sport)?.[3]||'#50e2bc';let title=document.createElement('strong');title.textContent=e.sport;let detail=document.createElement('small');detail.textContent=e.minutes?e.subtype+' · '+e.minutes+' Min.':e.description;item.append(title,detail);if(updateSession()){let edit=document.createElement('button');edit.textContent='✎';edit.title='Bearbeiten';edit.onclick=()=>editor(date,e);let del=document.createElement('button');del.textContent='✕';del.title='Löschen';del.onclick=()=>remove(e.id);item.append(edit,del)}day.append(item)}let add=document.createElement('button');add.className='add';add.textContent='＋ Training';add.onclick=()=>editor(date);day.append(add);box.append(day)}}else{let first=new Date(anchor.getFullYear(),anchor.getMonth(),1),last=new Date(anchor.getFullYear(),anchor.getMonth()+1,0);$('#calTitle').textContent=first.toLocaleDateString(window.sportLocale||'de-DE',{month:'long',year:'numeric'});$('#calRange').textContent='Mo · Di · Mi · Do · Fr · Sa · So';box.className='monthgrid';for(let i=0;i<(first.getDay()+6)%7;i++)box.append(document.createElement('div'));for(let i=1;i<=last.getDate();i++){let d=new Date(first.getFullYear(),first.getMonth(),i),date=iso(d),n=currentEntries().filter(e=>e.activity_date===date).length,b=document.createElement('button');b.innerHTML=`<strong>${i}</strong><small>${n?n+' Aktivitäten':''}</small>`;b.onclick=()=>editor(date);box.append(b)}}$('#calSummaryTitle').textContent=calMode==='month'?'🎯 Monatszusammenfassung':'🎯 Wochenzusammenfassung';$('#calGoals').innerHTML=calMode==='month'?monthlyGoals(current(),anchor):goals(current(),weekKey(anchor))}
+function editor(date,e){if(!updateSession()){status('Bitte melde dich mit deiner Spieler-PIN an, bevor du Trainingsdaten änderst.',true);$('#loginPanel').hidden=false;return}show('calendar');editId=e?.id??null;$('#editor').hidden=false;$('#editorTitle').textContent=e?'Training bearbeiten':'Training erfassen';$('#date').value=date||today();$('#sport').value=e?.sport||'Schwimmen';updateSport();if(e?.subtype)$('#sub').value=e.subtype;$('#minutes').value=e?.minutes||30;$('#description').value=e?.description||'';$('#formError').textContent='';$('#editor').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function updateSport(){let s=$('#sport').value,opts=options[s];$('#subBox').hidden=!opts;$('#minBox').hidden=!opts;$('#textBox').hidden=!!opts;$('#sub').innerHTML=(opts||[]).map(x=>`<option value="${x}">${x}</option>`).join('');$('#description').placeholder=s==='Gym'?'z. B. Ganzkörper':'z. B. Squash'}
+async function save(){if(!updateSession())return;let sport=$('#sport').value,date=$('#date').value,raw=$('#minutes').value,minutes=Number(raw),text=$('#description').value.trim(),timed=!!options[sport];if(!date||date<current().join_date||date>today()||(timed&&(!/^\d+$/.test(raw)||!Number.isInteger(minutes)||minutes<1||minutes>1440))||(!timed&&!text)){$('#formError').textContent='Bitte Datum ab Eintritt bis heute und gültige ganze Minuten oder Freitext eingeben.';return}let entry={date,sport,sub:timed?$('#sub').value:null,minutes:timed?minutes:null,text:timed?null:text};$('#save').disabled=true;try{await api('sport-training',{action:editId?'update':'create',token:session.token,...(editId?{id:editId}:{}),entry});$('#editor').hidden=true;anchor=parse(date);await load();show('calendar')}catch(e){$('#formError').textContent=e.message}finally{$('#save').disabled=false}}
+async function remove(id){if(!updateSession()||!confirm('Training wirklich löschen?'))return;try{await api('sport-training',{action:'delete',token:session.token,id});await load();show('calendar')}catch(e){status(`Löschen fehlgeschlagen: ${e.message}`,true)}}
+function participationWeeks(p){
+  const dates=entries.filter(e=>e.player_id===p.id&&e.activity_date>=p.join_date&&e.activity_date<=today()).map(e=>e.activity_date).sort();
+  if(!dates.length)return 0;
+  const start=weekStart(parse(dates[0])),end=weekStart(new Date());
+  const days=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);
+  return Math.floor(days/7)+1;
+}
+  function ranking(){ $$('#rankModes button').forEach(b=>b.classList.toggle('active',b.dataset.mode===rankMode));$$('#rankSports button').forEach(b=>b.classList.toggle('active',b.dataset.sport===rankSport));let overall=rankSport==='Gesamt',unit=['Gym','Anderer Sport'].includes(rankSport)?'Tage':'Min.',rows=players.map(p=>{let r=results(p),raw=overall?r.points:r.totals[rankSport],weeks=participationWeeks(p),avg=weeks?raw/weeks:0;return {p,raw,avg,weeks}}).sort((a,b)=>rankMode==='total'?b.raw-a.raw:b.avg-a.avg);$('#rankTable').innerHTML=`<table><thead><tr><th>Platz</th><th>Spieler</th><th>${overall?'Punkte':'Leistung'}</th><th>Ø / Woche</th><th>Wochen</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.p.id===pid?'highlight':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${safe(x.p.display_name)}${x.p.active?'':' (inaktiv)'}</td><td>${overall?num(x.raw)+' P.':x.raw+' '+unit}</td><td>${num(x.avg)}</td><td>${x.weeks}</td></tr>`).join('')}</tbody></table>`}
+function history(){let r=results(current());$('#historyRows').innerHTML=`<table><thead><tr><th>Woche ab</th><th>Sportarten</th><th>Basispunkte</th><th>Streak davor</th><th>Bonus</th><th>Punkte</th><th>Alle Ziele?</th></tr></thead><tbody>${r.history.map(h=>`<tr><td>${fmt(parse(h.week))}</td><td>${specs.map(([s])=>`${s}: ${num(h.breakdown[s])} P.`).join("<br>")}</td><td>${num(h.base)}</td><td>${h.streakBefore} Wochen</td><td>${Math.round(h.bonus*100)} % (+${num(h.score-h.base)} P.)</td><td>${num(h.score)}</td><td>${h.complete===null?'Läuft':h.complete?'Ja':'Nein'}</td></tr>`).join('')}</tbody></table>`}
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));$('#player').onchange=e=>{pid=Number(e.target.value);session=null;adminVerified=false;adminPlayers=[];if(page==='admin')page='dashboard';$('#editor').hidden=true;render()};$('#loginOpen').onclick=()=>{$('#loginPanel').hidden=false;$('#loginError').textContent='';$('#pin').value='';$('#pin').focus()};$('#loginCancel').onclick=()=>$('#loginPanel').hidden=true;$('#logout').onclick=()=>{session=null;adminVerified=false;adminPlayers=[];if(page==='admin')show('dashboard');updateSession();status('Abgemeldet. Ranglisten bleiben sichtbar.')};$('#login').onclick=async()=>{let pin=$('#pin').value;if(!/^\d{4}$/.test(pin)){$('#loginError').textContent='Bitte vier Ziffern eingeben.';return}$('#login').disabled=true;try{let response=await api('sport-login',{playerId:pid,pin});if(!response.token)throw Error('Kein Token erhalten');session={pid,token:response.token,exp:Date.now()+(response.expiresIn||43200)*1000};$('#pin').value='';$('#loginPanel').hidden=true;adminVerified=false;adminPlayers=[];updateSession();status('Anmeldung erfolgreich. Du kannst jetzt eigene Trainingsdaten bearbeiten.');await checkAdmin()}catch(e){$('#loginError').textContent=e.message}finally{$('#login').disabled=false}};
+$('#quick').onclick=()=>editor(today());$('#add').onclick=()=>editor(today());$('#week').onclick=()=>{calMode='week';calendar()};$('#month').onclick=()=>{calMode='month';calendar()};$('#prev').onclick=()=>{anchor=calMode==='week'?plus(anchor,-7):new Date(anchor.getFullYear(),anchor.getMonth()-1,15);calendar()};$('#next').onclick=()=>{anchor=calMode==='week'?plus(anchor,7):new Date(anchor.getFullYear(),anchor.getMonth()+1,15);calendar()};$('#today').onclick=()=>{anchor=new Date();calendar()};$('#sport').onchange=updateSport;$('#cancel').onclick=()=>$('#editor').hidden=true;$('#save').onclick=save;$$('#rankModes button').forEach(b=>b.onclick=()=>{rankMode=b.dataset.mode;ranking()});$$('#rankSports button').forEach(b=>b.onclick=()=>{rankSport=b.dataset.sport;ranking()});
+  async function checkAdmin(){
+    adminVerified=false;adminPlayers=[];updateSession();
+    if(!updateSession())return;
+    try{const r=await api('sport-admin',{action:'list',token:session.token});if(!Array.isArray(r.players))return;
+      adminPlayers=r.players;adminVerified=true;updateSession();
+    }catch(e){if(e.message!=='Forbidden')console.warn('Admin-Pruefung nicht verfuegbar:',e.message);}
+  }
+  function adminMessage(text,error=false){const el=$('#adminFeedback');el.hidden=false;el.textContent=text;el.classList.toggle('warn',error);}
+  function renderAdmin(){
+    if(!adminVerified)return;
+    $('#adminPlayers').innerHTML='<table><thead><tr><th>ID</th><th>Name</th><th>Eintritt</th><th>Status</th><th>Admin</th></tr></thead><tbody>'+adminPlayers.map(p=>`<tr><td>${p.id}</td><td class="player-name">${safe(p.display_name)}</td><td>${p.join_date?fmt(parse(p.join_date)):'–'}</td><td>${p.active?'Aktiv':'Inaktiv'}</td><td>${p.is_admin?'Ja':'Nein'}</td></tr>`).join('')+'</tbody></table>';
+    const selected=Number($('#adminTarget').value);
+    $('#adminTarget').innerHTML=adminPlayers.map(p=>`<option value="${p.id}">${safe(p.display_name)} (ID ${p.id})</option>`).join('');
+    if(adminPlayers.some(p=>p.id===selected))$('#adminTarget').value=String(selected);
+    $('#adminJoin').value||=today();adminFields();
+  }
+  function adminFields(){const a=$('#adminAction').value;$('#adminRenameBox').hidden=a!=='rename';$('#adminPinBox').hidden=a!=='set_pin';}
+  async function refreshAdmin(){
+    if(!updateSession()||!adminVerified)return;
+    try{const r=await api('sport-admin',{action:'list',token:session.token});adminPlayers=r.players;renderAdmin();}
+    catch(e){adminVerified=false;updateSession();show('dashboard');status('Admin-Zugriff nicht verfügbar: '+e.message,true);}
+  }
+  async function adminCall(payload,button){
+    if(!updateSession()||!adminVerified)return;
+    button.disabled=true;
+    try{await api('sport-admin',{...payload,token:session.token});adminMessage('Änderung erfolgreich gespeichert.');
+      $('#adminPin').value='';$('#adminNewPin').value='';await load();await refreshAdmin();}
+    catch(e){adminMessage('Änderung fehlgeschlagen: '+e.message,true);}
+    finally{button.disabled=false;}
+  }
+  $('#adminRefresh').onclick=refreshAdmin;
+  $('#adminAction').onchange=adminFields;
+  $('#adminCreate').onclick=()=>{
+    const displayName=$('#adminName').value.trim(),joinDate=$('#adminJoin').value,pin=$('#adminPin').value;
+    if(!displayName||displayName.length>40||!/^\d{4}$/.test(pin)||!joinDate){adminMessage('Bitte Name, Eintrittsdatum und vierstellige PIN eingeben.',true);return;}
+    adminCall({action:'create',displayName,joinDate,pin},$('#adminCreate'));
+  };
+  $('#adminApply').onclick=()=>{
+    const action=$('#adminAction').value,playerId=Number($('#adminTarget').value),p=adminPlayers.find(x=>x.id===playerId);
+    if(!p)return adminMessage('Bitte Spieler auswählen.',true);
+    const payload={action,playerId};
+    if(action==='rename'){payload.displayName=$('#adminNewName').value.trim();if(!payload.displayName||payload.displayName.length>40)return adminMessage('Bitte einen gültigen Namen eingeben.',true);}
+    if(action==='set_pin'){payload.pin=$('#adminNewPin').value;if(!/^\d{4}$/.test(payload.pin))return adminMessage('Die PIN muss aus vier Ziffern bestehen.',true);}
+    if(action==='deactivate'&&playerId===pid)return adminMessage('Deinen eigenen Admin-Zugang kannst du nicht deaktivieren.',true);
+    if(!confirm(`Aktion „${action}“ für ${p.display_name} wirklich durchführen?`))return;
+    adminCall(payload,$('#adminApply'));
+  };
+updateSport();load();})();
+</script><script>
+(()=>{'use strict';
+const dict={
+'Spieler':'Player','Nicht angemeldet':'Not signed in','Angemeldet':'Signed in','🔐 Anmelden':'🔐 Sign in','Abmelden':'Sign out','🌐 Sprache':'🌐 Language',
+'⌂ Dashboard':'⌂ Dashboard','▦ Kalender':'▦ Calendar','🏆 Ranglisten':'🏆 Leaderboards','📊 Punktehistorie':'📊 Points history','🛠 Administration':'🛠 Administration',
+'🏆 Platz':'🏆 Rank','⭐ Punkte':'⭐ Points','🔥 Streak':'🔥 Streak','🎯 Wochenziele':'🎯 Weekly goals','🏆 Gesamtwertung':'🏆 Overall ranking',
+'＋ Training eintragen':'＋ Add training','📅 Trainingskalender':'📅 Training calendar','Woche':'Week','Monat':'Month','← Vorherige':'← Previous','Heute':'Today','Nächste →':'Next →',
+'Trainingswoche':'Training week','Ruhetag':'Rest day','＋ Training':'＋ Training','🎯 Wochenzusammenfassung':'🎯 Weekly summary','🎯 Monatszusammenfassung':'🎯 Monthly summary',
+'Training erfassen':'Add training','Training bearbeiten':'Edit training','Datum':'Date','Sportart':'Sport','Unterkategorie':'Subtype','Ganze Minuten':'Whole minutes',
+'Training / Sportart':'Training / sport','Speichern':'Save','Abbrechen':'Cancel','Gesamt':'Total','Ø pro Woche':'Ø per week','🏊 Schwimmen':'🏊 Swimming',
+'🚴 Fahrrad':'🚴 Cycling','🏃 Laufen':'🏃 Running','💪 Gym':'💪 Gym','🎾 Andere':'🎾 Other','Schwimmen':'Swimming','Fahrrad':'Cycling','Laufen':'Running',
+'🎾 Anderer Sport':'🎾 Other sport','Anderer Sport':'Other sport','Brust':'Breaststroke','Kraul':'Front crawl','Indoor':'Indoor','Outdoor':'Outdoor','Ellipsentrainer':'Elliptical',
+'📊 Punktehistorie':'📊 Points history','🛠 Spielerverwaltung':'🛠 Player management','Eintritt':'Joined','Spielerübersicht':'Player overview','Aktualisieren':'Refresh',
+'Spieler hinzufügen':'Add player','Name':'Name','Eintrittsdatum':'Join date','Vierstellige PIN':'Four-digit PIN','Bestehenden Spieler verwalten':'Manage existing player',
+'Aktion':'Action','Namen ändern':'Rename','PIN zurücksetzen':'Reset PIN','Deaktivieren':'Deactivate','Reaktivieren':'Reactivate','Neuer Name':'New name',
+'Neue vierstellige PIN':'New four-digit PIN','Änderung durchführen':'Apply change','🔐 Spieleranmeldung':'🔐 Player sign-in',
+'PIN für den oben ausgewählten Spieler eingeben.':'Enter the PIN for the selected player.','Aktiv':'Active','Inaktiv':'Inactive','Ja':'Yes','Nein':'No',
+'Platz':'Rank','Punkte':'Points','Leistung':'Performance','Ø / Woche':'Ø / week','Wochen':'Weeks','Woche ab':'Week starting','Sportarten':'Sports',
+'Basispunkte':'Base points','Streak davor':'Prior streak','Bonus':'Bonus','Alle Ziele?':'All goals met?','Läuft':'In progress',
+'Tage':'days','Min.':'min','P.':'pts','Aktivitäten':'activities','Training':'Training',
+'Noch keine Spieler geladen.':'No players loaded yet.','Noch keine Daten.':'No data yet.',
+'Der Spieler war in diesem Monat noch nicht dabei.':'The player had not joined in this month.',
+'Deaktivieren löscht keine Trainingsdaten. Die Änderung von PINs beendet bestehende Sitzungen noch nicht automatisch.':'Deactivating does not delete training data. Changing a PIN does not automatically end existing sessions.',
+'Bitte vier Ziffern eingeben.':'Please enter four digits.','Bitte Name, Eintrittsdatum und vierstellige PIN eingeben.':'Please enter a name, join date and four-digit PIN.',
+'Bitte einen gültigen Namen eingeben.':'Please enter a valid name.','Die PIN muss aus vier Ziffern bestehen.':'The PIN must contain four digits.',
+'Bitte Spieler auswählen.':'Please select a player.','Änderung erfolgreich gespeichert.':'Change saved successfully.',
+'Bitte melde dich mit deiner Spieler-PIN an, bevor du Trainingsdaten änderst.':'Please sign in with your player PIN before changing training data.',
+'Bitte Datum ab Eintritt bis heute und gültige ganze Minuten oder Freitext eingeben.':'Enter a date between joining and today, and valid whole minutes or a description.',
+'Training wirklich löschen?':'Really delete this training?','z. B. Ganzkörper':'e.g. full body workout','z. B. Squash':'e.g. squash',
+'Anmeldung erfolgreich. Du kannst jetzt eigene Trainingsdaten bearbeiten.':'Signed in. You can now edit your own training data.',
+'Verbinde mit Supabase …':'Connecting to Supabase …','Lade aktuelle Daten aus Supabase …':'Loading data from Supabase …',
+'Bitte Internetverbindung prüfen.':'Please check your internet connection.',
+'Änderung fehlgeschlagen:':'Change failed:','Ungültige Antwort vom Server':'Invalid server response',
+'Abgemeldet. Ranglisten bleiben sichtbar.':'Signed out. Leaderboards remain visible.',
+};
+const reverse=Object.fromEntries(Object.entries(dict).map(([de,en])=>[en,de]));
+let language='de';try{language=localStorage.getItem('sport_tracker_language')==='en'?'en':'de'}catch{}
+window.sportLocale=language==='en'?'en-GB':'de-DE';
+const skip=node=>!!node.parentElement?.closest('#player,#adminTarget,.player-name,#miniRank,.entry small');
+function convert(text){
+ const trim=text.trim();if(!trim)return text;
+ const de=reverse[trim]||trim;
+ let translated=language==='en'?(dict[de]||de):de;
+ // Translate recurring dynamic UI phrases without altering free-text descriptions.
+ // Sport names in points history appear as 'Schwimmen: 1,60 P.' rather than standalone labels.
+ if(language==='en'){
+   const sportLabels={'Schwimmen':'Swimming','Fahrrad':'Cycling','Laufen':'Running','Gym':'Gym','Anderer Sport':'Other sport'};
+   const m=translated.match(/^(Schwimmen|Fahrrad|Laufen|Gym|Anderer Sport):\s*(.+) P\.$/);
+   if(m)translated=sportLabels[m[1]]+': '+m[2]+' pts';
+ }
+ const rules=[
+ [/^Willkommen, (.+)!$/,'Welcome, $1!'],[/^Willkommen beim Sport_Tracker$/,'Welcome to Sport_Tracker'],
+ [/^(.+) \(inaktiv\)$/,'$1 (inactive)'],[/^(\d+) Wochen$/,'$1 weeks'],
+ [/^(.+) · (\d+) % · (.+) P\.$/,'$1 · $2% · $3 pts'],
+ [/^(.+) · (\d+) %$/,'$1 · $2%'],[/^(\d+) Aktivitäten$/,'$1 activities'],
+ [/^(.+) bis (.+)$/,'$1 to $2'],[/^Mo · Di · Mi · Do · Fr · Sa · So$/,'Mon · Tue · Wed · Thu · Fri · Sat · Sun'],
+ [/^Monatsziele anteilig für (\d+) Teilnahmetage \(Wochenziel × Tage ÷ 7\)\. Nur Statistik, keine zusätzlichen Punkte\.$/,'Monthly goals prorated for $1 participation days (weekly goal × days ÷ 7). Statistics only; no extra points.'],
+ [/^(.+) · (\d+) Min\.$/,'$1 · $2 min'],[/^(\d+) \/ (.+) Tage · (\d+) %$/,'$1 / $2 days · $3%'],
+ [/^(\d+) \/ (.+) Min\. · (\d+) %$/,'$1 / $2 min · $3%']
+ ];
+ if(language==='en'){for(const [pattern,repl] of rules){if(pattern.test(translated)){translated=translated.replace(pattern,repl);break;}}}
+ // Preserve surrounding whitespace.
+ return text.replace(trim,translated);
+}
+let busy=false;
+function translate(){if(busy)return;busy=true;
+ try{
+ document.documentElement.lang=language;window.sportLocale=language==='en'?'en-GB':'de-DE';
+ document.querySelector('#langSwitch').value=language;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode())){
+  if(skip(node)||node.parentElement?.closest('script,style'))continue;
+  const translated=convert(node.nodeValue);if(translated!==node.nodeValue)node.nodeValue=translated;
+ }
+ // Preserve the internal sport identifiers and dropdown values.
+ for(const el of document.querySelectorAll('input[placeholder]')){const value=el.getAttribute('placeholder');if(value&&dict[value])el.setAttribute('placeholder',language==='en'?dict[value]:value);}
+ }finally{busy=false;}
+}
+const observer=new MutationObserver(()=>{if(!busy)queueMicrotask(translate)});
+observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelector('#langSwitch').addEventListener('change',e=>{
+ language=e.target.value;try{localStorage.setItem('sport_tracker_language',language)}catch{}
+ // Convert known translated strings back before applying new language.
+ translate();
+ // Trigger existing render methods via current navigation button, retaining state.
+ const selected=document.querySelector('#nav button.active');if(selected)selected.click();
+ translate();
+});
+translate();
+})();
+</script></body></html>
